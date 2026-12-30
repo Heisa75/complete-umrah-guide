@@ -6,25 +6,30 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Umrah Guide">
-<meta name="theme-color" content="#1B4332">
+<meta name="theme-color" content="#F2F1ED">
 <link rel="manifest" href="manifest.json">
 <title>دليل العمرة الشامل | Complete Umrah Guide</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --gold: #C9A84C;
-    --gold-light: #E8D48B;
-    --gold-dark: #8B6914;
-    --green-deep: #1B4332;
-    --green-mid: #2D6A4F;
-    --green-light: #52B788;
-    --cream: #FDF8ED;
-    --cream-dark: #F5ECD7;
-    --text-primary: #2C1810;
-    --text-secondary: #5C4033;
+    /* Noor · light. Depth is three stacked shadows, not one drop. */
+    --accent: #2E7D63;
+    --accent-2: #7FC9A9;
+    --accent-soft: rgba(46,125,99,.12);
+    --gold: var(--accent);
+    --gold-light: var(--accent-2);
+    --gold-dark: var(--accent);
+    --green-deep: #11161A;
+    --green-mid: var(--accent);
+    --green-light: var(--accent-2);
+    --cream: #F2F1ED;
+    --cream-dark: #E9E8E3;
+    --text-primary: #11161A;
+    --text-secondary: #5F6873;
     --white: #FFFFFF;
     --surface: #FFFFFF;
-    --shadow: 0 4px 24px rgba(27,67,50,0.12);
+    --shadow: 0 1px 2px rgba(17,22,26,.05), 0 10px 22px rgba(17,22,26,.05), 0 28px 56px rgba(17,22,26,.06);
+    --line: rgba(17,22,26,.08);
     --en-font: 'Outfit', sans-serif;
     --ar-font: 'Noto Naskh Arabic', 'Amiri', serif;
     --dua-font: 'Scheherazade New', serif;
@@ -38,7 +43,7 @@
 
   .container { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; position: relative; z-index: 1; }
 
-  .restore-banner { display: none; background: linear-gradient(135deg, var(--green-deep), var(--green-mid)); border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow); text-align: center; animation: fadeUp 0.5s ease; }
+  .restore-banner { display: none; background: var(--green-deep); border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--shadow); text-align: center; animation: fadeUp 0.5s ease; }
   .restore-banner.show { display: block; }
   .restore-banner h3 { font-family: var(--dua-font); color: var(--gold); font-size: 1.3rem; margin-bottom: 4px; }
   .restore-banner .restore-en { font-family: var(--en-font); color: var(--gold-light); font-size: 0.85rem; direction: ltr; }
@@ -52,7 +57,7 @@
   .offline-bar.show { display: block; }
   .online-restored { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 300; background: var(--green-mid); color: white; text-align: center; padding: 6px; font-family: var(--en-font); font-size: 0.75rem; font-weight: 600; animation: fadeDown 0.3s ease; }
 
-  .install-prompt { display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 250; background: var(--surface); border-radius: 14px; padding: 16px 20px; box-shadow: 0 8px 40px rgba(0,0,0,0.15); border: 1px solid rgba(201,168,76,0.2); align-items: center; gap: 12px; max-width: 360px; width: 90%; animation: fadeUp 0.5s ease; }
+  .install-prompt { display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 250; background: var(--surface); border-radius: 14px; padding: 16px 20px; box-shadow: 0 8px 40px rgba(0,0,0,0.15); border: 1px solid var(--accent-soft); align-items: center; gap: 12px; max-width: 360px; width: 90%; animation: fadeUp 0.5s ease; }
   .install-prompt.show { display: flex; }
   .install-prompt .install-icon { font-size: 1.5rem; }
   .install-prompt .install-text { flex: 1; }
@@ -66,20 +71,20 @@
   .sync-status.synced { display: block; color: var(--green-mid); }
   .sync-status.error { display: block; color: #E74C3C; }
 
-  .lang-toggle { position: fixed; top: 14px; left: 14px; z-index: 200; display: flex; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); border: 1px solid rgba(201,168,76,0.2); overflow: hidden; }
+  .lang-toggle { position: fixed; top: 14px; left: 14px; z-index: 200; display: flex; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); border: 1px solid var(--accent-soft); overflow: hidden; }
   .lang-btn { padding: 8px 14px; border: none; background: transparent; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s; color: var(--text-secondary); }
   .lang-btn.active { background: var(--green-deep); color: var(--white); }
   /* Narrow phones: the bar (with the Sabil button) must not run under the clock */
   @media (max-width: 430px) { .lang-toggle .lang-btn { padding: 8px 9px; } .lang-toggle .theme-btn { padding: 8px 8px; } }
   @media (max-width: 384px) { html body .live-clock-bar { top: 64px; } }
 
-  .live-clock-bar { position: fixed; top: 14px; right: 14px; z-index: 200; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); border: 1px solid rgba(201,168,76,0.2); padding: 8px 14px; font-family: var(--en-font); font-size: 0.78rem; font-weight: 600; color: var(--green-deep); direction: ltr; text-align: center; min-width: 100px; }
+  .live-clock-bar { position: fixed; top: 14px; right: 14px; z-index: 200; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); border: 1px solid var(--accent-soft); padding: 8px 14px; font-family: var(--en-font); font-size: 0.78rem; font-weight: 600; color: var(--green-deep); direction: ltr; text-align: center; min-width: 100px; }
   .live-clock-bar .clock-time { font-size: 1rem; font-weight: 700; }
   .live-clock-bar .clock-date { font-size: 0.65rem; color: var(--text-secondary); margin-top: 1px; }
 
   .header { text-align: center; padding: 55px 20px 30px; margin-bottom: 30px; }
   .header::before { content: '﷽'; display: block; font-family: var(--dua-font); font-size: 2rem; color: var(--gold); margin-bottom: 20px; opacity: 0; animation: fadeDown 0.8s ease forwards; }
-  .header-ornament { width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto 16px; }
+  .header-ornament { width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-soft), transparent); margin: 0 auto 16px; }
   .header h1 { font-family: var(--dua-font); font-size: 2.6rem; font-weight: 700; color: var(--green-deep); line-height: 1.4; opacity: 0; animation: fadeDown 0.8s 0.2s ease forwards; }
   .header .subtitle { font-size: 1.05rem; color: var(--text-secondary); margin-top: 6px; opacity:0; animation: fadeDown 0.8s 0.35s ease forwards; }
   .header .subtitle-en { font-family: var(--en-font); font-size: 0.95rem; color: var(--text-secondary); margin-top: 4px; direction: ltr; opacity:0; animation: fadeDown 0.8s 0.45s ease forwards; }
@@ -99,16 +104,16 @@
   .ob-gender-options { display: flex; gap: 12px; justify-content: center; }
   .ob-gender-btn { flex: 1; padding: 14px 12px; border: 2px solid var(--cream-dark); border-radius: 14px; background: var(--cream); cursor: pointer; transition: all 0.3s; text-align: center; }
   .ob-gender-btn:hover { border-color: var(--gold); }
-  .ob-gender-btn.selected { border-color: var(--green-deep); background: rgba(27,67,50,0.08); }
+  .ob-gender-btn.selected { border-color: var(--green-deep); background: rgba(17,22,26,0.08); }
   .ob-gender-btn .ob-g-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
   .ob-gender-btn .ob-g-label { font-size: 0.85rem; font-weight: 700; color: var(--green-deep); }
   .ob-gender-btn .ob-g-label-en { font-family: var(--en-font); font-size: 0.7rem; color: var(--text-secondary); }
-  .ob-start-btn { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--green-deep), var(--green-mid)); color: var(--white); font-family: var(--ar-font); font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 8px; transition: all 0.3s; }
+  .ob-start-btn { width: 100%; padding: 14px; border: none; border-radius: 14px; background: var(--green-deep); color: var(--white); font-family: var(--ar-font); font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 8px; transition: all 0.3s; }
   .ob-start-btn:disabled { opacity: 0.5; pointer-events: none; }
 
   .user-badge { display: none; text-align: center; margin-bottom: 16px; }
   .user-badge.show { display: block; }
-  .user-badge-inner { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid rgba(201,168,76,0.2); border-radius: 20px; padding: 8px 18px; box-shadow: var(--shadow); font-family: var(--en-font); font-size: 0.8rem; font-weight: 600; color: var(--green-deep); }
+  .user-badge-inner { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--accent-soft); border-radius: 20px; padding: 8px 18px; box-shadow: var(--shadow); font-family: var(--en-font); font-size: 0.8rem; font-weight: 600; color: var(--green-deep); }
   
   .gender-male { display: none; }
   .gender-female { display: none; }
@@ -123,12 +128,12 @@
   .gender-tag.women-only { background: #FCE7F3; color: #9D174D; }
 
   .start-umrah-wrap { text-align: center; margin-bottom: 24px; }
-  .start-umrah-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--green-deep), var(--green-mid)); color: var(--white); font-family: var(--ar-font); font-size: 1.15rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); transition: all 0.3s; }
-  .start-umrah-btn.started { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); pointer-events: none; }
+  .start-umrah-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; border: none; border-radius: 14px; background: var(--green-deep); color: var(--white); font-family: var(--ar-font); font-size: 1.15rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); transition: all 0.3s; }
+  .start-umrah-btn.started { background: var(--accent); pointer-events: none; }
 
   .umrah-timer { text-align: center; margin-bottom: 24px; display: none; }
   .umrah-timer.active { display: block; }
-  .timer-card { display: inline-flex; flex-direction: column; align-items: center; background: var(--surface); border-radius: 14px; padding: 16px 28px; box-shadow: var(--shadow); border: 1px solid rgba(201,168,76,0.15); }
+  .timer-card { display: inline-flex; flex-direction: column; align-items: center; background: var(--surface); border-radius: 14px; padding: 16px 28px; box-shadow: var(--shadow); border: 1px solid var(--accent-soft); }
   .timer-label { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px; }
   .timer-label-en { font-family: var(--en-font); font-size: 0.7rem; color: var(--text-secondary); direction: ltr; }
   .timer-started { font-family: var(--en-font); font-size: 0.75rem; color: var(--gold-dark); margin-top: 2px; direction: ltr; }
@@ -140,11 +145,11 @@
   .pause-btn { margin-top: 10px; padding: 8px 24px; border: 2px solid var(--green-mid); border-radius: 10px; background: transparent; color: var(--green-deep); font-family: var(--en-font); font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.3s; }
   .pause-btn.paused { border-color: var(--green-deep); background: var(--green-deep); color: var(--white); }
 
-  .progress-wrap { background: var(--surface); border-radius: 16px; padding: 20px 24px; margin-bottom: 28px; box-shadow: var(--shadow); border: 1px solid rgba(201,168,76,0.15); position: sticky; top: 8px; z-index: 100; }
+  .progress-wrap { background: var(--surface); border-radius: 16px; padding: 20px 24px; margin-bottom: 28px; box-shadow: var(--shadow); border: 1px solid var(--accent-soft); position: sticky; top: 8px; z-index: 100; }
   .progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.85rem; font-weight: 600; color: var(--green-deep); }
   .progress-label-en { font-family: var(--en-font); font-size: 0.75rem; color: var(--green-mid); direction: ltr; }
   .progress-bar-bg { height: 8px; background: var(--cream-dark); border-radius: 4px; overflow: hidden; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--green-deep), var(--green-light)); border-radius: 4px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); width: 0%; }
+  .progress-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); width: 0%; }
   .progress-steps { display: flex; justify-content: space-between; margin-top: 10px; }
   .progress-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--cream-dark); border: 2px solid var(--cream-dark); display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: var(--text-secondary); transition: all 0.4s ease; cursor: pointer; font-family: var(--en-font); }
   .progress-dot.completed { background: var(--gold); border-color: var(--gold); color: var(--white); }
@@ -155,7 +160,7 @@
     display: none; align-items: center; gap: 10px;
     padding: 10px 16px;
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid var(--accent-soft);
     transition: background 0.4s, border-color 0.4s;
   }
   .status-banner.active { display: flex; }
@@ -168,7 +173,7 @@
   .sb-text { flex: 1; }
   .sb-state { font-size: 0.85rem; font-weight: 700; color: var(--text-primary); }
   .sb-restrict { font-size: 0.68rem; color: var(--text-secondary); margin-top: 1px; }
-  .sb-toggle { background: none; border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; padding: 4px 10px; font-family: var(--en-font); font-size: 0.65rem; font-weight: 700; color: var(--gold-dark); cursor: pointer; }
+  .sb-toggle { background: none; border: 1px solid var(--accent-soft); border-radius: 8px; padding: 4px 10px; font-family: var(--en-font); font-size: 0.65rem; font-weight: 700; color: var(--gold-dark); cursor: pointer; }
 
   /* ═══ HALAL/HARAM GRID ═══ */
   .hh-panel { display: none; overflow: hidden; transition: max-height 0.4s; }
@@ -187,7 +192,7 @@
   .journey-node { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
   .journey-icon { font-size: 1.2rem; width: 36px; height: 36px; border-radius: 50%; background: var(--cream-dark); border: 2px solid var(--cream-dark); display: flex; align-items: center; justify-content: center; transition: all 0.4s; z-index: 2; }
   .journey-node.done .journey-icon { background: var(--gold); border-color: var(--gold); }
-  .journey-node.current .journey-icon { background: var(--green-deep); border-color: var(--green-deep); box-shadow: 0 0 12px rgba(27,67,50,0.4); transform: scale(1.15); }
+  .journey-node.current .journey-icon { background: var(--green-deep); border-color: var(--green-deep); box-shadow: 0 0 12px rgba(17,22,26,0.4); transform: scale(1.15); }
   .journey-label { font-size: 0.55rem; font-weight: 600; color: var(--text-secondary); margin-top: 4px; text-align: center; max-width: 60px; }
   .journey-node.done .journey-label { color: var(--gold-dark); }
   .journey-node.current .journey-label { color: var(--green-deep); font-weight: 700; }
@@ -198,13 +203,13 @@
   .step-icon-badge { font-size: 1.3rem; margin-left: 4px; }
 
   /* ═══ DUA COPY BUTTON ═══ */
-  .dua-copy-btn { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; min-height: 44px; padding: 6px 14px; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); border-radius: 8px; font-family: var(--en-font); font-size: 0.8rem; font-weight: 600; color: var(--gold-dark); cursor: pointer; transition: all 0.2s; }
-  .dua-copy-btn:hover { background: rgba(201,168,76,0.2); }
+  .dua-copy-btn { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; min-height: 44px; padding: 6px 14px; background: var(--accent-soft); border: 1px solid var(--accent-soft); border-radius: 8px; font-family: var(--en-font); font-size: 0.8rem; font-weight: 600; color: var(--gold-dark); cursor: pointer; transition: all 0.2s; }
+  .dua-copy-btn:hover { background: var(--accent-soft); }
   .dua-copy-btn.copied { background: rgba(39,174,96,0.15); border-color: rgba(39,174,96,0.3); color: #27AE60; }
 
-  .step-card { background: var(--surface); border-radius: 20px; margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid rgba(201,168,76,0.1); overflow: hidden; opacity:0; transform: translateY(20px); transition: all 0.3s ease; }
+  .step-card { background: var(--surface); border-radius: 20px; margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--accent-soft); overflow: hidden; opacity:0; transform: translateY(20px); transition: all 0.3s ease; }
   .step-card.visible { opacity: 1; transform: translateY(0); }
-  .step-header { background: linear-gradient(135deg, var(--green-deep), var(--green-mid)); padding: 20px 24px; display: flex; align-items: center; gap: 16px; cursor: pointer; user-select: none; transition: filter 0.3s; }
+  .step-header { background: var(--green-deep); padding: 20px 24px; display: flex; align-items: center; gap: 16px; cursor: pointer; user-select: none; transition: filter 0.3s; }
   .step-number { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--en-font); font-size: 1.2rem; font-weight: 700; color: var(--gold); flex-shrink: 0; }
   .step-title-wrap { flex: 1; }
   .step-title { font-family: var(--dua-font); font-size: 1.45rem; font-weight: 700; color: var(--white); line-height: 1.3; }
@@ -223,17 +228,17 @@
   .text-block { font-size: 1.02rem; line-height: 2; color: var(--text-primary); margin-bottom: 6px; }
   .text-block-en { font-family: var(--en-font); font-size: 0.88rem; line-height: 1.7; color: var(--text-secondary); direction: ltr; text-align: left; margin-bottom: 10px; padding-left: 12px; border-left: 2px solid var(--cream-dark); }
 
-  .dua-box { background: linear-gradient(135deg, #FFF9E6, #FDF3D0); border: 1px solid var(--gold-light); border-right: 4px solid var(--gold); border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+  .dua-box { background: var(--accent-soft); border: 1px solid var(--line, rgba(17,22,26,.08)); border-right: 3px solid var(--accent); border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
   .dua-label { font-size: 0.78rem; font-weight: 700; color: var(--gold-dark); letter-spacing: 0.5px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
   .dua-label-en { font-family: var(--en-font); font-size: 0.7rem; font-weight: 600; color: var(--gold-dark); direction: ltr; text-align: left; opacity: 0.7; margin-bottom: 8px; }
   .dua-arabic { font-family: var(--dua-font); font-size: 1.5rem; line-height: 2.4; color: var(--green-deep); text-align: center; margin: 8px 0; direction: rtl; }
   .dua-translation { font-size: 0.85rem; color: var(--text-secondary); text-align: center; font-style: italic; line-height: 1.9; }
   .dua-translation-en { font-family: var(--en-font); font-size: 0.78rem; color: var(--text-secondary); text-align: center; direction: ltr; line-height: 1.6; opacity: 0.8; margin-top: 4px; }
-  .dua-separator { width: 40%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); margin: 10px auto; }
+  .dua-separator { width: 40%; height: 1px; background: linear-gradient(90deg, transparent, var(--line, rgba(17,22,26,.12)), transparent); margin: 10px auto; }
 
-  .quran-box { background: linear-gradient(135deg, #F5F0FF, #EDE6FF); border: 1px solid #C4B5FD; border-right: 4px solid #7C3AED; border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
-  .quran-box .dua-label, .quran-box .dua-label-en { color: #7C3AED; }
-  .quran-box .dua-arabic { color: #4C1D95; }
+  .quran-box { background: var(--cream-dark); border: 1px solid var(--line, rgba(17,22,26,.08)); border-right: 3px solid var(--green-deep); border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+  .quran-box .dua-label, .quran-box .dua-label-en { color: var(--text-secondary); }
+  .quran-box .dua-arabic { color: var(--green-deep); }
 
   .note-box { background: #F0FAF4; border: 1px solid var(--green-light); border-right: 4px solid var(--green-mid); border-radius: 12px; padding: 14px 18px; margin: 12px 0; font-size: 0.93rem; line-height: 1.9; color: var(--green-deep); }
   .note-en { font-family: var(--en-font); font-size: 0.8rem; color: var(--green-mid); direction: ltr; text-align: left; margin-top: 6px; line-height: 1.5; opacity: 0.85; }
@@ -251,7 +256,7 @@
   .timestamp-badge { display: none; font-family: var(--en-font); font-size: 0.65rem; color: var(--green-mid); background: var(--cream-dark); padding: 2px 8px; border-radius: 6px; margin-top: 4px; direction: ltr; text-align: left; white-space: nowrap; }
   .timestamp-badge.visible { display: inline-block; }
 
-  .counter-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; background: linear-gradient(135deg, var(--green-deep), var(--green-mid)); border-radius: 16px; margin: 16px 0; }
+  .counter-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; background: var(--green-deep); border-radius: 16px; margin: 16px 0; }
   .counter-title { font-family: var(--dua-font); font-size: 1.2rem; color: var(--gold-light); }
   .counter-title-en { font-family: var(--en-font); font-size: 0.8rem; color: rgba(255,255,255,0.5); direction: ltr; }
   .counter-display { font-family: var(--en-font); font-size: 3.5rem; font-weight: 700; color: var(--white); width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 3px solid var(--gold); display: flex; align-items: center; justify-content: center; }
@@ -262,7 +267,7 @@
   .counter-btn.reset { width: auto; border-radius: 25px; padding: 0 20px; font-size: 0.85rem; font-family: var(--en-font); }
   .counter-rounds { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .round-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gold); background: transparent; transition: all 0.3s; }
-  .round-dot.filled { background: var(--gold); box-shadow: 0 0 8px rgba(201,168,76,0.5); }
+  .round-dot.filled { background: var(--gold); box-shadow: 0 0 8px var(--accent-soft); }
   .round-log { width: 100%; margin-top: 12px; }
   .round-log-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; font-family: var(--en-font); font-size: 0.72rem; color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.08); direction: ltr; }
   .round-log-item:last-child { border-bottom: none; }
@@ -273,7 +278,7 @@
   .complete-btn { width: 100%; padding: 14px; margin-top: 16px; border: 2px solid var(--green-mid); background: transparent; color: var(--green-deep); border-radius: 12px; font-family: var(--ar-font); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
   .complete-btn.done { background: var(--gold); border-color: var(--gold); color: var(--green-deep); }
 
-  .activity-log-section { background: var(--surface); border-radius: 20px; margin-top: 24px; box-shadow: var(--shadow); border: 1px solid rgba(201,168,76,0.1); overflow: hidden; }
+  .activity-log-section { background: var(--surface); border-radius: 20px; margin-top: 24px; box-shadow: var(--shadow); border: 1px solid var(--accent-soft); overflow: hidden; }
   .activity-log-header { background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 20px 24px; cursor: pointer; display: flex; align-items: center; gap: 12px; }
   .activity-log-header h3 { font-family: var(--dua-font); font-size: 1.2rem; color: var(--gold); flex: 1; }
   .activity-log-header .log-count { font-family: var(--en-font); font-size: 0.75rem; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 10px; }
@@ -294,7 +299,7 @@
   .export-btn { padding: 10px 20px; border: 2px solid var(--green-mid); background: transparent; color: var(--green-deep); border-radius: 10px; font-family: var(--en-font); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
   .export-btn.reset-btn { border-color: #E74C3C; color: #E74C3C; }
 
-  .completed-banner { display: none; text-align: center; padding: 40px 24px; background: linear-gradient(135deg, var(--green-deep), var(--green-mid)); border-radius: 20px; margin-top: 20px; box-shadow: var(--shadow); }
+  .completed-banner { display: none; text-align: center; padding: 40px 24px; background: var(--green-deep); border-radius: 20px; margin-top: 20px; box-shadow: var(--shadow); }
   .completed-banner.show { display: block; animation: fadeUp 0.6s ease; }
   .completed-banner .big-icon { font-size: 3rem; margin-bottom: 16px; }
   .completed-banner h2 { font-family: var(--dua-font); font-size: 1.8rem; color: var(--gold); margin-bottom: 4px; }
@@ -307,7 +312,7 @@
   @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
   @media (max-width: 600px) { .header h1 { font-size: 2rem; } .counter-display { font-size: 2.8rem; width: 80px; height: 80px; } }
 
-  .about-section { background: linear-gradient(135deg, var(--green-deep), #122c21); border-radius: 20px; padding: 32px 24px; margin-top: 40px; text-align: center; box-shadow: var(--shadow); position: relative; overflow: hidden; border: 1px solid rgba(201,168,76,0.15); }
+  .about-section { background: linear-gradient(135deg, var(--green-deep), #122c21); border-radius: 20px; padding: 32px 24px; margin-top: 40px; text-align: center; box-shadow: var(--shadow); position: relative; overflow: hidden; border: 1px solid var(--accent-soft); }
   .about-section::after { content: '🕋'; position: absolute; left: -20px; bottom: -30px; font-size: 10rem; opacity: 0.03; pointer-events: none; }
   .about-section .about-icon { font-size: 2.2rem; margin-bottom: 12px; }
   .about-section h3 { font-family: var(--dua-font); color: var(--gold); font-size: 1.6rem; margin-bottom: 12px; }
@@ -316,8 +321,8 @@
   .about-section .about-text-en { font-family: var(--en-font); font-size: 0.85rem; direction: ltr; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 0; }
   .about-section .heart-icon { color: var(--gold); font-size: 1.2rem; display: block; margin: 16px auto; }
 
-  .contact-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.3); border-radius: 12px; color: var(--gold-light); font-family: var(--en-font); font-size: 0.9rem; text-decoration: none; transition: all 0.3s; cursor: pointer; }
-  .contact-btn:hover { background: rgba(201,168,76,0.2); color: var(--white); }
+  .contact-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: rgba(255,255,255,0.05); border: 1px solid var(--accent-soft); border-radius: 12px; color: var(--gold-light); font-family: var(--en-font); font-size: 0.9rem; text-decoration: none; transition: all 0.3s; cursor: pointer; }
+  .contact-btn:hover { background: var(--accent-soft); color: var(--white); }
   .contact-btn .contact-text-ar { font-family: var(--ar-font); }
   
   .share-btn { background: rgba(82, 183, 136, 0.15); border-color: rgba(82, 183, 136, 0.4); color: var(--green-light); }
@@ -325,9 +330,12 @@
 
   /* ===== DARK MODE ===== */
   :root[data-theme="dark"] {
-    --cream: #0E1712; --cream-dark: #24342B; --surface: #17241D;
-    --text-primary: #EEE5D0; --text-secondary: #BDB39C; --gold-dark: #D9B864;
-    --shadow: 0 4px 24px rgba(0,0,0,0.35);
+    --accent: #58C49E; --accent-2: #8FE3C2; --accent-soft: rgba(88,196,158,.16);
+    --cream: #0E1113; --cream-dark: #1B1F22; --surface: #171B1E;
+    --text-primary: #F0F2F1; --text-secondary: #9AA3A9; --gold-dark: var(--accent);
+    --green-deep: #F0F2F1;
+    --shadow: 0 2px 4px rgba(0,0,0,.40), 0 14px 30px rgba(0,0,0,.42), 0 32px 64px rgba(0,0,0,.34);
+    --line: rgba(255,255,255,.07);
   }
   :root[data-theme="dark"] .header h1, :root[data-theme="dark"] .onboard-card h2,
   :root[data-theme="dark"] .ob-field label, :root[data-theme="dark"] .ob-gender-btn .ob-g-label,
@@ -335,25 +343,25 @@
   :root[data-theme="dark"] .progress-label, :root[data-theme="dark"] .journey-node.current .journey-label,
   :root[data-theme="dark"] .install-prompt .install-title, :root[data-theme="dark"] .log-table th { color: #9ED9B8; }
   :root[data-theme="dark"] .section-title { color: var(--gold-light); }
-  /* English sub-labels were #2D6A4F on the dark surface (2.5:1) */
+  /* English sub-labels were var(--accent) on the dark surface (2.5:1) */
   :root[data-theme="dark"] .progress-label-en, :root[data-theme="dark"] .section-title-en, :root[data-theme="dark"] .note-en { color: #9ED9B8; }
   /* Buttons and badges with dark-green text on the dark surface (1.45:1) — the "step done" button was nearly invisible */
   :root[data-theme="dark"] .complete-btn:not(.done), :root[data-theme="dark"] .export-btn:not(.cloud):not(.reset-btn), :root[data-theme="dark"] .user-badge-inner, :root[data-theme="dark"] .sync-status.synced, :root[data-theme="dark"] .timestamp-badge { color: #9ED9B8; }
-  :root[data-theme="dark"] .complete-btn:not(.done), :root[data-theme="dark"] .export-btn:not(.cloud):not(.reset-btn) { border-color: #52B788; }
+  :root[data-theme="dark"] .complete-btn:not(.done), :root[data-theme="dark"] .export-btn:not(.cloud):not(.reset-btn) { border-color: var(--accent-2); }
   :root[data-theme="dark"] .live-clock-bar, :root[data-theme="dark"] .live-clock-bar .clock-time { color: #9ED9B8; }
   :root[data-theme="dark"] .live-clock-bar .clock-date { color: var(--text-secondary); }
-  :root[data-theme="dark"] .completed-banner p, :root[data-theme="dark"] .about-section p { color: #FDF8ED; }
-  :root[data-theme="dark"] .dua-box { background: linear-gradient(135deg, #2A2616, #221E12); border-color: rgba(201,168,76,0.35); }
-  :root[data-theme="dark"] .dua-arabic { color: #F2E3B3; }
+  :root[data-theme="dark"] .completed-banner p, :root[data-theme="dark"] .about-section p { color: var(--cream); }
+  :root[data-theme="dark"] .dua-box { background: linear-gradient(135deg, #2A2616, #221E12); border-color: var(--accent-soft); }
+  :root[data-theme="dark"] .dua-arabic { color: var(--text-primary); }
   :root[data-theme="dark"] .quran-box { background: linear-gradient(135deg, #221C33, #1C172B); border-color: #5B4A8B; }
-  :root[data-theme="dark"] .quran-box .dua-label, :root[data-theme="dark"] .quran-box .dua-label-en { color: #C4B5FD; }
+  :root[data-theme="dark"] .quran-box .dua-label, :root[data-theme="dark"] .quran-box .dua-label-en { color: var(--text-secondary); }
   :root[data-theme="dark"] .quran-box .dua-arabic { color: #E4DBFF; }
   :root[data-theme="dark"] .note-box { background: rgba(82,183,136,0.10); color: var(--text-primary); }
   :root[data-theme="dark"] .warn-box { background: rgba(220,38,38,0.12); border-color: rgba(252,165,165,0.35); color: #F5C2C2; }
   :root[data-theme="dark"] .warn-en { color: #F5A3A3; }
   :root[data-theme="dark"] .ob-input { color: var(--text-primary); }
   :root[data-theme="dark"] .ob-gender-btn.selected { background: rgba(158,217,184,0.12); border-color: #9ED9B8; }
-  .theme-btn { padding: 8px 12px; border: none; border-inline-start: 1px solid rgba(201,168,76,0.2); background: transparent; font-size: 0.85rem; cursor: pointer; }
+  .theme-btn { padding: 8px 12px; border: none; border-inline-start: 1px solid var(--accent-soft); background: transparent; font-size: 0.85rem; cursor: pointer; }
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('umrah_theme');}catch(e){}
@@ -362,7 +370,7 @@ document.documentElement.setAttribute('data-theme',t);})();
 function toggleTheme(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
 document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('umrah_theme',t);}catch(e){}
 var b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️':'🌙';
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0E1712':'#1B4332');}
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0E1113':'#F2F1ED');}
 document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('themeBtn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙';});
 </script>
 </head>
@@ -516,12 +524,12 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.getElemen
       If this app helped you during your Umrah, all we humbly ask is that you remember the developer and their family in your sincere Du'as in front of the Ka'bah. 
     </p>
 
-    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(201,168,76,0.2);">
+    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--accent-soft);">
       <p class="lang-ar" style="font-size: 0.82rem; line-height: 1.9; color: rgba(255,255,255,0.72);">لا تؤاخذونا على سهو أو خطأ غير مقصود. هذا التطبيق للتعليم والتذكير، ولا يُستفتى به؛ وللأحكام يُرجع إلى أهل العلم. وإن وجدت ملاحظة أو خطأً فأخبرنا ونصلحه بإذن الله.</p>
       <p class="lang-en" style="font-size: 0.78rem; line-height: 1.7; color: rgba(255,255,255,0.72);">Please forgive any unintended slip or error. This app is for learning and reminder, not for religious rulings — for those, ask a qualified scholar. If you find a mistake or have a suggestion, tell us and we will put it right, God willing.</p>
     </div>
 
-    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(201,168,76,0.2);">
+    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--accent-soft);">
       <p class="lang-ar" style="font-size: 0.85rem; margin-bottom: 12px; color: rgba(255,255,255,0.8);">نسعد باستقبال ملاحظاتكم أو مشاركتكم للتطبيق:</p>
       <p class="about-text-en lang-en" style="font-size: 0.8rem; margin-bottom: 12px; color: rgba(255,255,255,0.8);">We welcome your feedback or sharing the app with others:</p>
       
